@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — AI Voice Calculator</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+    line-height: 1.6;
+    color: #222;
+    background: #fff;
+  }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  p, li { font-size: 16px; }
+  ul { padding-left: 22px; }
+  li { margin: 10px 0; }
+  .meta { color: #666; font-size: 14px; margin-top: 0; }
+  .footer { margin-top: 48px; color: #888; font-size: 13px; border-top: 1px solid #eee; padding-top: 16px; }
+  a { color: #0a66c2; }
+  code { background: #f5f5f5; padding: 1px 5px; border-radius: 3px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="meta">AI Voice Calculator (<code>com.drhuge.aivoicecalculator</code>) &middot; Last updated: April 2026</p>
+
+<p>AI Voice Calculator ("the app") is built with privacy in mind. This page explains what data the app handles, where it goes, and what you control.</p>
+
+<h2>1. What we collect</h2>
+<ul>
+  <li><strong>Your Google account info</strong> &mdash; Name, email, and profile photo, retrieved when you sign in with Google. Stored in your Firebase user profile.</li>
+  <li><strong>Voice recordings</strong> &mdash; Captured only while you tap the mic. How audio is processed depends on the voice option you pick in the top bar:
+    <ul>
+      <li>"Whisper Base (Offline)" &mdash; processed entirely on your device; audio never leaves your phone.</li>
+      <li>"Whisper Turbo (Cloud)" &mdash; the raw audio clip is sent to Groq over HTTPS for transcription and then discarded. Not stored by us.</li>
+    </ul>
+    In all cases, audio is discarded immediately after transcription.
+  </li>
+  <li><strong>Transcribed text + AI responses</strong> &mdash; When you choose a cloud AI engine (e.g. Groq Llama 3.3), the transcribed text of your query is sent to that AI provider over HTTPS so it can compute the answer. We do not log or store these queries on our servers.</li>
+  <li><strong>Free-quota counter</strong> &mdash; If you use the shared AI key, we store a per-user counter (number of free queries used) in Firestore. No content of your queries is stored.</li>
+  <li><strong>Your personal API key</strong> &mdash; If you add your own Groq API key, it is encrypted on your device using AES-256-GCM with a key derived from your Firebase user ID. Both the local copy (in Android Keystore) and the optional cloud backup (in Firestore) are stored only in encrypted form. Plaintext never leaves your device.</li>
+</ul>
+
+<h2>2. What we do NOT collect</h2>
+<ul>
+  <li><strong>No advertising IDs.</strong> We do not track you across apps.</li>
+  <li><strong>No analytics or telemetry.</strong> We do not record what you calculate, how often you use the app, or where you tap.</li>
+  <li><strong>No microphone access outside recordings.</strong> Audio is only captured while the mic button is active.</li>
+  <li><strong>No third-party trackers, social SDKs, or fingerprinting.</strong></li>
+</ul>
+
+<h2>3. Where your data goes</h2>
+<ul>
+  <li><strong>On-device storage</strong> &mdash; Speech models, calculation history, and your encrypted API key live in the app's private storage and Android's hardware-backed Keystore.</li>
+  <li><strong>Firebase / Firestore</strong> &mdash; Your name, email, profile photo, free-quota counter, and (optionally) the encrypted blob of your API key. Hosted by Google Cloud.</li>
+  <li><strong>Cloud AI providers</strong> &mdash; When you select a cloud engine, the text of your query goes to that provider (e.g. Groq). Their privacy policies govern that usage.</li>
+</ul>
+
+<h2>4. Sign out / delete</h2>
+<p>Signing out from the profile menu signs you out of Firebase, clears your locally-stored API key, and resets the app to first-launch state. The encrypted backup of your key remains in your Firebase account so you can restore it on the next sign-in.</p>
+<p>To delete your data entirely, sign out and email us at <a href="mailto:subhasourav.singh77@gmail.com">subhasourav.singh77@gmail.com</a> with the subject "Delete my account". We will remove your Firestore document (profile + counter + encrypted key blob) within 30 days.</p>
+
+<h2>5. Children</h2>
+<p>The app is not directed at children under 13.</p>
+
+<h2>6. Changes to this policy</h2>
+<p>If we make material changes, we will update this page and bump the version date above. Continued use of the app after a change means you accept the updated policy.</p>
+
+<h2>7. Contact</h2>
+<p>Questions, concerns, or deletion requests: <a href="mailto:subhasourav.singh77@gmail.com">subhasourav.singh77@gmail.com</a></p>
+
+<div class="footer">
+  &copy; 2026 AI Voice Calculator. All rights reserved.
+</div>
+
+</body>
+</html>
